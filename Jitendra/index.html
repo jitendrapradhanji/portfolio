@@ -15,11 +15,11 @@
     theme: {
       extend: {
         colors: {
-          ink: { DEFAULT: '#0A1930', 800: '#0F2340', 700: '#15304F' },
-          growth: { DEFAULT: '#0FAE6E', 50: '#E7F8EF', 100: '#CDF1DF', 600: '#0C9760' },
+          ink: { DEFAULT: '#3B1F12', 800: '#4A2817', 700: '#5C331E' },
+          growth: { DEFAULT: '#F26A10', 50: '#FFF1E6', 100: '#FFDFC4', 600: '#C2410C' },
           gold: { DEFAULT: '#C79A46', 100: '#F3E8D2' },
-          paper: '#F5F6F8',
-          slate: { 650: '#48536A' },
+          paper: '#FFF8F2',
+          slate: { 650: '#6B4F42' },
         },
         fontFamily: {
           display: ['"Space Grotesk"', 'sans-serif'],
@@ -33,18 +33,18 @@
 
 <style>
   html { scroll-behavior: smooth; }
-  body { font-family: 'Inter', sans-serif; background:#F5F6F8; color:#0A1930; }
+  body { font-family: 'Inter', sans-serif; background:#FFF8F2; color:#3B1F12; }
   h1,h2,h3,h4,.font-display { font-family: 'Space Grotesk', sans-serif; }
   .font-mono-tag { font-family: 'JetBrains Mono', monospace; }
 
-  ::selection { background:#0FAE6E; color:#fff; }
+  ::selection { background:#F26A10; color:#fff; }
 
   /* scrollbar */
   ::-webkit-scrollbar { width:10px; }
-  ::-webkit-scrollbar-track { background:#F5F6F8; }
-  ::-webkit-scrollbar-thumb { background:#0A1930; border-radius:8px; }
+  ::-webkit-scrollbar-track { background:#FFF8F2; }
+  ::-webkit-scrollbar-thumb { background:#3B1F12; border-radius:8px; }
 
-  :focus-visible { outline: 2px solid #0FAE6E; outline-offset: 3px; }
+  :focus-visible { outline: 2px solid #F26A10; outline-offset: 3px; }
 
   /* reveal on scroll */
   .reveal { opacity:0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -74,37 +74,42 @@
   }
 
   /* blinking cursor for serp typer */
-  .caret { display:inline-block; width:2px; background:#0FAE6E; margin-left:2px; animation: blink 1s steps(1) infinite; }
+  .caret { display:inline-block; width:2px; background:#F26A10; margin-left:2px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity:0; } }
 
   /* pulse dot */
-  .pulse-dot { box-shadow: 0 0 0 0 rgba(15,174,110,.6); animation: pulse 2.2s infinite; }
+  .pulse-dot { box-shadow: 0 0 0 0 rgba(242,106,16,.6); animation: pulse 2.2s infinite; }
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(15,174,110,.55); }
-    70% { box-shadow: 0 0 0 10px rgba(15,174,110,0); }
-    100% { box-shadow: 0 0 0 0 rgba(15,174,110,0); }
+    0% { box-shadow: 0 0 0 0 rgba(242,106,16,.55); }
+    70% { box-shadow: 0 0 0 10px rgba(242,106,16,0); }
+    100% { box-shadow: 0 0 0 0 rgba(242,106,16,0); }
   }
 
   /* timeline */
-  .tl-line { background: linear-gradient(to bottom, #0FAE6E 0%, #DDE3EC 20%, #DDE3EC 100%); }
+  .tl-line { background: linear-gradient(to bottom, #F26A10 0%, #F6DCC8 20%, #F6DCC8 100%); }
 
   /* card hover lift */
   .lift { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease; }
-  .lift:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -20px rgba(10,25,48,.28); }
+  .lift:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -20px rgba(124,45,18,.28); }
 
   /* number ticker underline draw */
   .underline-draw { position: relative; }
   .underline-draw::after {
     content:''; position:absolute; left:0; bottom:-6px; height:3px; width:0%;
-    background:#0FAE6E; transition: width .8s cubic-bezier(.2,.7,.2,1);
+    background:#F26A10; transition: width .8s cubic-bezier(.2,.7,.2,1);
   }
   .reveal.in .underline-draw::after { width:56px; }
 
   .chip { transition: background .25s ease, color .25s ease, transform .25s ease, border-color .25s ease; }
-  .chip:hover { background:#0A1930; color:#fff; transform: translateY(-2px); border-color:#0A1930; }
+  .chip:hover { background:#C2410C; color:#fff; transform: translateY(-2px); border-color:#C2410C; }
 
   .sparkline-path { stroke-dasharray: 340; stroke-dashoffset: 340; animation: draw 2.4s ease-out forwards .3s; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  .bg-brand { background: linear-gradient(135deg,#8A2F0B 0%,#B83E0A 50%,#DD5A0B 100%); }
+  .on-brand .text-growth { color:#FFE3C2; }
+  .on-brand .text-white\/50, .on-brand .text-white\/60, .on-brand .text-white\/70 { color:rgba(255,255,255,.9); }
+  .tool-card { background:#fff; }
 </style>
 </head>
 
@@ -115,15 +120,16 @@
   <div class="mx-auto max-w-7xl px-6 lg:px-10">
     <div id="nav-inner" class="flex items-center justify-between h-20 transition-all duration-300">
       <a href="#top" class="flex items-center gap-3 group">
-        <span class="w-10 h-10 rounded-lg bg-ink text-white grid place-items-center font-display font-bold text-sm group-hover:bg-growth transition-colors">JP</span>
+        <span class="w-10 h-10 rounded-lg bg-brand ring-1 ring-white/40 text-white grid place-items-center font-display font-bold text-sm group-hover:bg-growth transition-colors">JP</span>
         <span class="hidden sm:flex flex-col leading-tight">
           <span class="font-display font-semibold text-sm nav-text">Jitendra Pradhan</span>
           <span class="font-mono-tag text-[10px] tracking-wider nav-subtext uppercase">Senior SEO Executive</span>
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-9 font-mono-tag text-[13px] tracking-wide uppercase nav-text">
+      <nav class="hidden lg:flex items-center gap-7 font-mono-tag text-[13px] tracking-wide uppercase nav-text">
         <a href="#about" class="hover:text-growth transition-colors">About</a>
+        <a href="#services" class="hover:text-growth transition-colors">Services</a>
         <a href="#experience" class="hover:text-growth transition-colors">Experience</a>
         <a href="#skills" class="hover:text-growth transition-colors">Skills</a>
         <a href="#work" class="hover:text-growth transition-colors">Work</a>
@@ -131,36 +137,37 @@
         <a href="#contact" class="ml-2 px-4 py-2 rounded-full bg-growth text-white normal-case font-body font-semibold tracking-normal hover:bg-growth-600 transition-colors">Let's talk</a>
       </nav>
 
-      <button id="menu-btn" class="md:hidden w-10 h-10 grid place-items-center nav-text" aria-label="Toggle menu" aria-expanded="false">
+      <button id="menu-btn" class="lg:hidden w-10 h-10 grid place-items-center nav-text" aria-label="Toggle menu" aria-expanded="false">
         <svg id="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
   </div>
 
   <!-- mobile menu -->
-  <div id="mobile-menu" class="md:hidden hidden bg-ink text-white border-t border-white/10">
+  <div id="mobile-menu" class="on-brand lg:hidden hidden bg-brand text-white border-t border-white/10">
     <div class="px-6 py-6 flex flex-col gap-5 font-mono-tag text-sm uppercase tracking-wide">
       <a href="#about" class="mobile-link">About</a>
+      <a href="#services" class="mobile-link">Services</a>
       <a href="#experience" class="mobile-link">Experience</a>
       <a href="#skills" class="mobile-link">Skills</a>
       <a href="#work" class="mobile-link">Work</a>
       <a href="#achievements" class="mobile-link">Results</a>
       <a href="#education" class="mobile-link">Education</a>
-      <a href="#contact" class="mobile-link text-growth">Contact →</a>
+      <a href="#contact" class="mobile-link">Contact →</a>
     </div>
   </div>
 </header>
 
 <!-- ============ HERO ============ -->
-<section id="top" class="relative bg-ink text-white overflow-hidden pt-40 pb-28 lg:pt-48 lg:pb-32">
+<section id="top" class="on-brand relative bg-brand text-white overflow-hidden pt-40 pb-28 lg:pt-48 lg:pb-32">
   <div class="absolute inset-0 grid-texture opacity-60"></div>
-  <div class="absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full bg-growth/10 blur-3xl"></div>
-  <div class="absolute bottom-0 left-0 w-[380px] h-[380px] rounded-full bg-gold/10 blur-3xl"></div>
+  <div class="absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full bg-white/10 blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-[380px] h-[380px] rounded-full bg-amber-300/20 blur-3xl"></div>
 
   <div class="relative mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-[1.15fr,1fr] gap-16 items-center">
     <div>
       <div class="reveal in flex items-center gap-2 font-mono-tag text-[12px] tracking-widest uppercase text-growth mb-6">
-        <span class="w-2 h-2 rounded-full bg-growth pulse-dot"></span>
+        <span class="w-2 h-2 rounded-full bg-white pulse-dot"></span>
         Available for select engagements — New Delhi, India
       </div>
 
@@ -169,16 +176,16 @@
       </h1>
 
       <p class="reveal in reveal-delay-1 mt-6 font-mono-tag text-growth text-sm sm:text-base tracking-wide uppercase">
-        Senior SEO Executive — Technical · On-Page · Off-Page · Local
+        SEO &amp; Digital Marketing — Technical · On-Page · Off-Page · Local
       </p>
 
       <p class="reveal in reveal-delay-2 mt-6 max-w-xl text-white/70 text-base sm:text-lg leading-relaxed">
-        5+ years turning crawl errors into rankings and rankings into revenue. I run technical audits, on-page architecture and off-page authority campaigns for multi-client portfolios — backed by GA4, Search Console and a AI-assisted research stack.
+        3.5+ years turning crawl errors into rankings and organic traffic. I run technical audits, on-page architecture and off-page authority campaigns for multi-client portfolios — backed by GA4, Search Console and an AI-assisted research stack.
       </p>
 
       <div class="reveal in reveal-delay-3 mt-10 flex flex-wrap items-center gap-4">
-        <a href="#contact" class="px-6 py-3.5 rounded-full bg-growth text-white font-semibold text-sm hover:bg-growth-600 transition-colors shadow-lg shadow-growth/20">Start a project</a>
-        <a href="#experience" class="px-6 py-3.5 rounded-full border border-white/25 text-white font-semibold text-sm hover:border-growth hover:text-growth transition-colors">View experience</a>
+        <a href="#contact" class="px-6 py-3.5 rounded-full bg-white text-growth-600 font-semibold text-sm hover:bg-growth-50 transition-colors shadow-lg">Start a project</a>
+        <a href="#experience" class="px-6 py-3.5 rounded-full border border-white/25 text-white font-semibold text-sm hover:bg-white/10 transition-colors">View experience</a>
       </div>
 
       <div class="reveal in reveal-delay-4 mt-14 grid grid-cols-3 max-w-md gap-6 border-t border-white/10 pt-8">
@@ -187,63 +194,31 @@
           <div class="font-mono-tag text-[11px] uppercase tracking-wide text-white/50 mt-1">Years in SEO</div>
         </div>
         <div>
-          <div class="font-display text-2xl sm:text-3xl font-bold">10+</div>
-          <div class="font-mono-tag text-[11px] uppercase tracking-wide text-white/50 mt-1">Client sites live</div>
+          <div class="font-display text-2xl sm:text-3xl font-bold">8</div>
+          <div class="font-mono-tag text-[11px] uppercase tracking-wide text-white/50 mt-1">Client websites</div>
         </div>
         <div>
-          <div class="font-display text-2xl sm:text-3xl font-bold">6</div>
-          <div class="font-mono-tag text-[11px] uppercase tracking-wide text-white/50 mt-1">Roles across agency &amp; brand</div>
+          <div class="font-display text-2xl sm:text-3xl font-bold">5</div>
+          <div class="font-mono-tag text-[11px] uppercase tracking-wide text-white/50 mt-1">Google Business Profiles</div>
         </div>
       </div>
     </div>
 
     <!-- Signature element: live SERP rank climb card -->
     <div class="reveal in reveal-delay-2 relative">
-      <div class="mx-auto max-w-md rounded-2xl bg-white text-ink shadow-2xl shadow-black/40 overflow-hidden border border-white/10">
-        <div class="flex items-center gap-2 px-5 py-3 border-b border-slate-200 bg-slate-50">
-          <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-growth"></span>
-          <span class="ml-3 font-mono-tag text-[11px] text-slate-400">search-console.live</span>
-        </div>
-
-        <div class="p-5">
-          <div class="flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2.5 mb-5">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#48536A" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <div class="mx-auto max-w-md rounded-2xl bg-white text-ink shadow-2xl overflow-hidden">
+        <div class="p-6">
+          <div class="flex items-center gap-2 rounded-full border border-orange-200 px-4 py-2.5 mb-6">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <span id="serp-type" class="font-mono-tag text-[13px] text-slate-650"></span><span class="caret h-4"></span>
           </div>
-
-          <div class="flex items-center justify-between mb-4">
-            <span class="font-mono-tag text-[11px] uppercase tracking-wide text-slate-400">Ranking position</span>
-            <span class="font-mono-tag text-[11px] uppercase tracking-wide text-growth">Google · India</span>
-          </div>
-
-          <div class="flex items-end gap-4 mb-5">
-            <div id="rank-number" class="font-display text-6xl font-bold leading-none">#1</div>
-            <div class="mb-1 flex items-center gap-1 text-growth font-mono-tag text-xs font-semibold">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 15l7-7 7 7"/></svg>
-              +46 in 90 days
-            </div>
-          </div>
-
-          <svg viewBox="0 0 340 70" class="w-full h-16">
-            <polyline class="sparkline-path" points="0,55 40,58 80,44 120,48 160,30 200,34 240,18 280,20 340,6" fill="none" stroke="#0FAE6E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-
-          <div class="grid grid-cols-3 gap-3 mt-5 pt-5 border-t border-slate-100">
-            <div>
-              <div class="font-display font-bold text-lg">98</div>
-              <div class="font-mono-tag text-[10px] uppercase text-slate-400">Core Web Vitals</div>
-            </div>
-            <div>
-              <div class="font-display font-bold text-lg">0</div>
-              <div class="font-mono-tag text-[10px] uppercase text-slate-400">Crawl errors</div>
-            </div>
-            <div>
-              <div class="font-display font-bold text-lg">↑ Organic</div>
-              <div class="font-mono-tag text-[10px] uppercase text-slate-400">Traffic trend</div>
-            </div>
-          </div>
+          <div class="font-mono-tag text-[11px] uppercase tracking-wide text-growth-600 mb-4">What I work on</div>
+          <ul class="space-y-3">
+            <li class="flex items-center justify-between rounded-xl bg-growth-50 px-4 py-3"><span class="font-semibold text-sm">Technical SEO</span><span class="text-xs text-slate-650">Crawl · Index · Speed</span></li>
+            <li class="flex items-center justify-between rounded-xl bg-growth-50 px-4 py-3"><span class="font-semibold text-sm">On-Page SEO</span><span class="text-xs text-slate-650">Keywords · Meta · Schema</span></li>
+            <li class="flex items-center justify-between rounded-xl bg-growth-50 px-4 py-3"><span class="font-semibold text-sm">Off-Page SEO</span><span class="text-xs text-slate-650">Backlinks · Outreach</span></li>
+            <li class="flex items-center justify-between rounded-xl bg-growth-50 px-4 py-3"><span class="font-semibold text-sm">Local SEO</span><span class="text-xs text-slate-650">Business Profile · Citations</span></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -286,10 +261,12 @@
     <div class="reveal">
       <div class="relative max-w-sm mx-auto lg:mx-0">
         <div class="absolute -inset-3 border border-growth/30 rounded-2xl"></div>
-        <img src="https://i.pravatar.cc/500?img=13" alt="Portrait of Jitendra Pradhan" class="relative rounded-2xl w-full aspect-[4/5] object-cover shadow-xl" />
+        <!-- Apni photo lagane ke liye is div ko hata kar ye use karein:
+        <img src="photo.jpg" alt="Portrait of Jitendra Pradhan" class="relative rounded-2xl w-full aspect-[4/5] object-cover shadow-xl" /> -->
+        <div role="img" aria-label="Jitendra Pradhan" class="relative rounded-2xl w-full aspect-[4/5] bg-brand grid place-items-center text-white font-display font-bold text-7xl shadow-xl">JP</div>
         <div class="absolute -bottom-6 -right-6 bg-white rounded-xl shadow-lg px-5 py-4 border border-slate-100">
           <div class="font-display font-bold text-2xl text-growth">CSAT 95%+</div>
-          <div class="font-mono-tag text-[10px] uppercase text-slate-400">Client satisfaction track record</div>
+          <div class="font-mono-tag text-[10px] uppercase text-slate-400">Customer support at Policybazaar</div>
         </div>
       </div>
     </div>
@@ -299,10 +276,10 @@
       <h2 class="underline-draw inline-block font-display text-3xl sm:text-4xl font-bold mt-3 mb-8">Professional summary</h2>
 
       <p class="text-slate-650 text-lg leading-relaxed mb-5">
-        SEO professional with 3.5+ years of experience across Technical SEO, On-Page SEO, Off-Page SEO, Local SEO, website audits, keyword research, content optimization and link building. I manage multiple client websites end to end — improving organic traffic, lifting keyword rankings and resolving technical issues through data-driven strategy.
+        Senior SEO Executive with 3.5+ years of experience in Search Engine Optimization, specializing in Technical SEO, On-Page SEO, Off-Page SEO and Local SEO. I manage SEO campaigns for 8 active client websites and 5 Google Business Profiles.
       </p>
       <p class="text-slate-650 text-lg leading-relaxed mb-10">
-        I build SEO strategy from the ground up: audits, competitor analysis and cross-functional work with developers and content teams to move site performance in the direction the data points to. Proficient across GA4, Search Console, GTM, Looker Studio, Semrush, Ahrefs, Screaming Frog, WordPress, Shopify and AI-assisted research tools.
+        My work covers keyword research, competitor analysis, technical audits, content optimization, link building and performance analysis using GA4, Google Search Console, Semrush, Ahrefs and Screaming Frog, with a focus on organic visibility, keyword rankings and website performance.
       </p>
 
       <div class="grid sm:grid-cols-2 gap-4">
@@ -339,13 +316,85 @@
   </div>
 </section>
 
+<section id="services" class="py-24 lg:py-28 ">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="reveal max-w-2xl mb-14">
+      <span class="font-mono-tag text-xs uppercase tracking-widest text-growth-600">Services</span>
+      <h2 class="underline-draw inline-block font-display text-3xl sm:text-4xl font-bold mt-3">How I can help your business</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reveal lift rounded-2xl border border-orange-100 bg-white p-7">
+        <div class="w-11 h-11 rounded-xl bg-brand text-white grid place-items-center font-display font-bold mb-5">01</div>
+        <h3 class="font-display font-bold text-lg mb-2">Technical SEO audit</h3>
+        <p class="text-slate-650 text-[15px] leading-relaxed">Crawl errors, indexing, duplicate content, Core Web Vitals, XML sitemap and robots.txt fixes.</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-orange-100 bg-white p-7">
+        <div class="w-11 h-11 rounded-xl bg-brand text-white grid place-items-center font-display font-bold mb-5">02</div>
+        <h3 class="font-display font-bold text-lg mb-2">On-page optimization</h3>
+        <p class="text-slate-650 text-[15px] leading-relaxed">Keyword mapping, meta titles and descriptions, URL structure, schema and internal linking.</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-orange-100 bg-white p-7">
+        <div class="w-11 h-11 rounded-xl bg-brand text-white grid place-items-center font-display font-bold mb-5">03</div>
+        <h3 class="font-display font-bold text-lg mb-2">Off-page &amp; link building</h3>
+        <p class="text-slate-650 text-[15px] leading-relaxed">Backlink acquisition, guest posting, citations and outreach to build authority.</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-orange-100 bg-white p-7">
+        <div class="w-11 h-11 rounded-xl bg-brand text-white grid place-items-center font-display font-bold mb-5">04</div>
+        <h3 class="font-display font-bold text-lg mb-2">Local SEO</h3>
+        <p class="text-slate-650 text-[15px] leading-relaxed">Local search and Google Business Profile work so nearby customers can find you.</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-orange-100 bg-white p-7">
+        <div class="w-11 h-11 rounded-xl bg-brand text-white grid place-items-center font-display font-bold mb-5">05</div>
+        <h3 class="font-display font-bold text-lg mb-2">E-commerce SEO</h3>
+        <p class="text-slate-650 text-[15px] leading-relaxed">Search optimization for online stores, including Shopify and WordPress sites.</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-orange-100 bg-white p-7">
+        <div class="w-11 h-11 rounded-xl bg-brand text-white grid place-items-center font-display font-bold mb-5">06</div>
+        <h3 class="font-display font-bold text-lg mb-2">Analytics &amp; reporting</h3>
+        <p class="text-slate-650 text-[15px] leading-relaxed">GA4, Search Console, Tag Manager and Looker Studio, with weekly and monthly reports.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="py-24 lg:py-28 bg-growth-50">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="reveal max-w-2xl mb-14">
+      <span class="font-mono-tag text-xs uppercase tracking-widest text-growth-600">My approach</span>
+      <h2 class="underline-draw inline-block font-display text-3xl sm:text-4xl font-bold mt-3">SEO process</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal lift rounded-2xl border border-orange-100 bg-white p-7">
+        <div class="w-11 h-11 rounded-xl bg-brand text-white grid place-items-center font-display font-bold mb-5">01</div>
+        <h3 class="font-display font-bold text-lg mb-2">Audit</h3>
+        <p class="text-slate-650 text-[15px] leading-relaxed">Check the site's technical health and current rankings.</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-orange-100 bg-white p-7">
+        <div class="w-11 h-11 rounded-xl bg-brand text-white grid place-items-center font-display font-bold mb-5">02</div>
+        <h3 class="font-display font-bold text-lg mb-2">Research</h3>
+        <p class="text-slate-650 text-[15px] leading-relaxed">Study keywords and competitors to set the strategy.</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-orange-100 bg-white p-7">
+        <div class="w-11 h-11 rounded-xl bg-brand text-white grid place-items-center font-display font-bold mb-5">03</div>
+        <h3 class="font-display font-bold text-lg mb-2">Optimize</h3>
+        <p class="text-slate-650 text-[15px] leading-relaxed">Fix technical issues, then improve pages, content and links.</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-orange-100 bg-white p-7">
+        <div class="w-11 h-11 rounded-xl bg-brand text-white grid place-items-center font-display font-bold mb-5">04</div>
+        <h3 class="font-display font-bold text-lg mb-2">Report</h3>
+        <p class="text-slate-650 text-[15px] leading-relaxed">Track traffic, rankings and conversions, and plan next steps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ EXPERIENCE ============ -->
 <section id="experience" class="py-28 lg:py-36 bg-white border-y border-slate-200">
   <div class="mx-auto max-w-7xl px-6 lg:px-10">
     <div class="reveal max-w-2xl mb-16">
       <span class="font-mono-tag text-xs uppercase tracking-widest text-growth-600">Career path</span>
       <h2 class="underline-draw inline-block font-display text-3xl sm:text-4xl font-bold mt-3">Professional experience</h2>
-      <p class="text-slate-650 mt-5 text-lg">From data entry to running SEO for a ten-site client portfolio — each role added a layer to the strategy.</p>
+      <p class="text-slate-650 mt-5 text-lg">From data entry to running SEO for 8 client websites and 5 Google Business Profiles — each role added a layer to the strategy.</p>
     </div>
 
     <div class="relative pl-10 sm:pl-14">
@@ -360,11 +409,13 @@
         </div>
         <div class="text-sm text-slate-500 mb-4">Infotech Agency · New Delhi, India</div>
         <ul class="space-y-2 text-slate-650 text-[15px] leading-relaxed list-disc list-outside pl-5 marker:text-growth">
-          <li>Manage SEO campaigns for 10 active client websites, driving continuous growth in organic visibility and keyword rankings.</li>
-          <li>Lead complete on-page optimization on WordPress and custom-coded sites — keyword mapping, meta title &amp; description, URL structure, schema markup, internal linking and content.</li>
-          <li>Run comprehensive technical SEO audits with Screaming Frog, Search Console and Semrush to resolve crawl errors, indexing issues, duplicate content, Core Web Vitals, XML sitemaps and robots.txt.</li>
-          <li>Execute off-page campaigns through backlink acquisition, guest posting, citations and outreach.</li>
-          <li>Monitor performance in GA4 and Search Console; prepare weekly and monthly reports on rankings, traffic, conversions and technical health.</li>
+          <li>Manage end-to-end SEO campaigns for 8 active client websites: keyword research, competitor analysis, on-page, technical and off-page SEO.</li>
+          <li>Optimize WordPress and custom-coded websites through keyword mapping, meta titles and descriptions, URL structure, schema markup, internal linking and content.</li>
+          <li>Conduct technical SEO audits with Screaming Frog, Search Console and Semrush to resolve crawlability, indexability, duplicate content, XML sitemap, robots.txt and Core Web Vitals issues.</li>
+          <li>Track keyword rankings, organic traffic, conversions and technical metrics in GA4 and Search Console.</li>
+          <li>Prepare weekly and monthly SEO reports with data-driven insights and actionable recommendations.</li>
+          <li>Collaborate with developers, designers and content writers to implement recommendations and improve site architecture.</li>
+          <li>Manage and optimize 5 Google Business Profiles: business information, categories, services, posts, images and reviews.</li>
         </ul>
       </div>
 
@@ -372,15 +423,16 @@
       <div class="reveal relative pb-14">
         <span class="absolute -left-10 sm:-left-14 top-1 w-4 h-4 rounded-full bg-white border-2 border-ink"></span>
         <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-          <h3 class="font-display font-bold text-xl">SEO Analyst</h3>
+          <h3 class="font-display font-bold text-xl">Jr. SEO Analyst</h3>
           <span class="font-mono-tag text-xs text-slate-400 uppercase">Jul 2024 — May 2025</span>
         </div>
         <div class="text-sm text-slate-500 mb-4">Digi Acai Pvt. Ltd. · Gurugram, Haryana</div>
         <ul class="space-y-2 text-slate-650 text-[15px] leading-relaxed list-disc list-outside pl-5 marker:text-growth">
-          <li>Managed on-page, technical and off-page SEO across multiple client websites.</li>
-          <li>Optimized site structure, metadata, schema markup, URL hierarchy and internal linking.</li>
-          <li>Resolved indexing and crawl issues through technical audits; tracked performance in GA and Search Console.</li>
-          <li>Delivered monthly SEO reports with client-facing performance insights.</li>
+          <li>Conducted keyword research, competitor analysis and search intent analysis to find ranking opportunities.</li>
+          <li>Optimized content, meta titles, meta descriptions, heading tags, URL structures and internal linking.</li>
+          <li>Developed SEO-friendly content structures and implemented schema markup.</li>
+          <li>Monitored organic traffic, keyword performance and website metrics in GA4 and Search Console.</li>
+          <li>Prepared monthly SEO reports with actionable recommendations for clients.</li>
         </ul>
       </div>
 
@@ -393,9 +445,9 @@
         </div>
         <div class="text-sm text-slate-500 mb-4">Smanik Technologies Pvt. Ltd. · New Delhi, India</div>
         <ul class="space-y-2 text-slate-650 text-[15px] leading-relaxed list-disc list-outside pl-5 marker:text-growth">
-          <li>Executed on-page, off-page and technical SEO for multiple client websites; ran audits to resolve technical issues.</li>
-          <li>Implemented link-building campaigns to grow domain authority and search visibility.</li>
-          <li>Optimized content, metadata, headings and internal linking; tracked rankings via weekly reports.</li>
+          <li>Implemented link building through backlink acquisition, guest posting, business listings and outreach to improve website authority.</li>
+          <li>Optimized content, meta titles, meta descriptions, heading tags, URL structures and internal linking.</li>
+          <li>Monitored keyword rankings and organic performance, with weekly SEO reports.</li>
         </ul>
       </div>
 
@@ -408,8 +460,8 @@
         </div>
         <div class="text-sm text-slate-500 mb-4">Art Culture Festival · New Delhi, India</div>
         <ul class="space-y-2 text-slate-650 text-[15px] leading-relaxed list-disc list-outside pl-5 marker:text-growth">
-          <li>Conducted keyword research using Google Keyword Planner and Semrush; assisted on-page and off-page optimization.</li>
-          <li>Configured Google Analytics and Search Console; monitored performance and prepared SEO reports.</li>
+          <li>Conducted keyword research using Google Keyword Planner and Semrush.</li>
+          <li>Assisted with on-page and off-page SEO to improve search visibility.</li>
         </ul>
       </div>
 
@@ -418,12 +470,12 @@
         <span class="absolute -left-10 sm:-left-14 top-1 w-4 h-4 rounded-full bg-white border-2 border-ink"></span>
         <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
           <h3 class="font-display font-bold text-xl">Content Creator</h3>
-          <span class="font-mono-tag text-xs text-slate-400 uppercase">Sept 2020 — Oct 2020</span>
+          <span class="font-mono-tag text-xs text-slate-400 uppercase">Sept 2020 — Oct 2022</span>
         </div>
         <div class="text-sm text-slate-500 mb-4">Niyonika Digimark Pvt. Ltd. · Noida, Uttar Pradesh</div>
         <ul class="space-y-2 text-slate-650 text-[15px] leading-relaxed list-disc list-outside pl-5 marker:text-growth">
-          <li>Created engaging content for Facebook, Instagram and YouTube; managed publishing schedules and audience engagement.</li>
-          <li>Assisted with digital marketing and branding campaigns.</li>
+          <li>Created and published content across Facebook, Instagram and YouTube to support brand awareness and engagement.</li>
+          <li>Managed social media content calendars, publishing schedules and audience interactions.</li>
         </ul>
       </div>
 
@@ -436,9 +488,8 @@
         </div>
         <div class="text-sm text-slate-500 mb-4">Policybazaar Insurance Brokers Pvt. Ltd. · Gurugram, Haryana</div>
         <ul class="space-y-2 text-slate-650 text-[15px] leading-relaxed list-disc list-outside pl-5 marker:text-growth">
-          <li>Assisted customers through the motor accident claim lifecycle, ensuring timely cashless claim processing.</li>
-          <li>Verified legal and insurance documents; coordinated with surveyors, legal teams and garages for smooth settlements.</li>
-          <li>Managed 50+ customer interactions daily, maintaining a 95%+ CSAT score.</li>
+          <li>Managed motor insurance accident claims, verified legal and insurance documents, and coordinated with surveyors, legal teams and network garages.</li>
+          <li>Handled 50+ customer interactions daily while maintaining a 95%+ Customer Satisfaction score.</li>
         </ul>
       </div>
 
@@ -451,7 +502,7 @@
         </div>
         <div class="text-sm text-slate-500 mb-4">Ravi Communication · New Delhi, India</div>
         <ul class="space-y-2 text-slate-650 text-[15px] leading-relaxed list-disc list-outside pl-5 marker:text-growth">
-          <li>Managed online and offline data entry operations, maintaining records with high accuracy and efficiency.</li>
+          <li>Performed online and offline data entry while maintaining accurate records and databases.</li>
         </ul>
       </div>
     </div>
@@ -475,9 +526,19 @@
           <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Off-Page SEO</span>
           <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Local SEO</span>
           <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">E-commerce SEO</span>
-          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Website Audits</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">SEO Strategy</span>
           <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Keyword Research</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Keyword Mapping</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Competitor Analysis</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Website Audits</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Crawlability</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Indexability</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Metadata Optimization</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">URL Structure</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Internal Linking</span>
           <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Schema Markup</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">XML Sitemaps</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Robots.txt</span>
           <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Core Web Vitals</span>
         </div>
       </div>
@@ -489,6 +550,10 @@
           <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Search Console</span>
           <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Google Tag Manager</span>
           <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Looker Studio</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Keyword Ranking Analysis</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Organic Traffic Analysis</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Conversion Tracking</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">SEO Reporting</span>
         </div>
       </div>
 
@@ -517,16 +582,23 @@
       </div>
 
       <div class="reveal reveal-delay-1 lift bg-white rounded-2xl border border-slate-200 p-7">
-        <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-growth"></span>Other skills</h3>
+        <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-growth"></span>Content, links &amp; AI tools</h3>
         <div class="flex flex-wrap gap-2">
-          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Canva</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Content Optimization</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">SEO Content Strategy</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Link Building</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Backlink Acquisition</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Guest Posting</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Business Citations</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Link Outreach</span>
           <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">ChatGPT</span>
-          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Gemini</span>
-          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Claude AI</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Google Gemini</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Claude</span>
+          <span class="chip font-mono-tag text-xs px-3 py-1.5 rounded-full border border-slate-200 cursor-default">Canva</span>
         </div>
       </div>
 
-      <div class="reveal reveal-delay-2 lift bg-ink text-white rounded-2xl p-7 flex flex-col justify-center">
+      <div class="reveal reveal-delay-2 on-brand lift bg-brand text-white rounded-2xl p-7 flex flex-col justify-center">
         <div class="font-mono-tag text-xs uppercase tracking-wide text-growth mb-2">Languages</div>
         <div class="flex flex-wrap gap-2">
           <span class="font-mono-tag text-xs px-3 py-1.5 rounded-full bg-white/10">English</span>
@@ -552,7 +624,7 @@
       <div class="reveal lift bg-paper rounded-2xl border border-slate-200 p-8 flex flex-col">
         <span class="font-mono-tag text-xs text-growth-600 mb-4">01 · Infotech Agency</span>
         <h3 class="font-display font-bold text-xl mb-3">Multi-client SEO portfolio management</h3>
-        <p class="text-slate-650 text-[15px] leading-relaxed mb-6 flex-1">Running SEO end-to-end for 10 concurrent client sites — on-page architecture, technical audits, off-page acquisition and monthly reporting, all coordinated across WordPress and custom-coded builds.</p>
+        <p class="text-slate-650 text-[15px] leading-relaxed mb-6 flex-1">Running SEO end-to-end for 8 active client sites, plus 5 Google Business Profiles — on-page architecture, technical audits, off-page acquisition and monthly reporting, all coordinated across WordPress and custom-coded builds.</p>
         <ul class="space-y-2 font-mono-tag text-xs text-slate-500">
           <li>→ Screaming Frog · GA4 · GSC · Semrush</li>
           <li>→ Schema, internal linking, Core Web Vitals</li>
@@ -561,10 +633,10 @@
 
       <div class="reveal reveal-delay-1 lift bg-paper rounded-2xl border border-slate-200 p-8 flex flex-col">
         <span class="font-mono-tag text-xs text-growth-600 mb-4">02 · Digi Acai Pvt. Ltd.</span>
-        <h3 class="font-display font-bold text-xl mb-3">Technical audit &amp; indexing recovery</h3>
-        <p class="text-slate-650 text-[15px] leading-relaxed mb-6 flex-1">Diagnosed and resolved crawl and indexing issues across client properties, rebuilding site structure and metadata to restore search visibility and stabilise rankings.</p>
+        <h3 class="font-display font-bold text-xl mb-3">On-page &amp; content optimization</h3>
+        <p class="text-slate-650 text-[15px] leading-relaxed mb-6 flex-1">Used keyword, competitor and search intent research to find ranking opportunities, then optimized content, metadata, structure and schema markup.</p>
         <ul class="space-y-2 font-mono-tag text-xs text-slate-500">
-          <li>→ URL hierarchy · schema markup</li>
+          <li>→ Search intent · schema markup</li>
           <li>→ Monthly performance reporting</li>
         </ul>
       </div>
@@ -572,7 +644,7 @@
       <div class="reveal reveal-delay-2 lift bg-paper rounded-2xl border border-slate-200 p-8 flex flex-col">
         <span class="font-mono-tag text-xs text-growth-600 mb-4">03 · Smanik Technologies</span>
         <h3 class="font-display font-bold text-xl mb-3">Authority &amp; link-building campaigns</h3>
-        <p class="text-slate-650 text-[15px] leading-relaxed mb-6 flex-1">Planned and executed link-building programmes to grow domain authority, paired with content and internal-linking optimization to compound ranking gains.</p>
+        <p class="text-slate-650 text-[15px] leading-relaxed mb-6 flex-1">Planned and executed link-building programmes to improve website authority, paired with content and internal-linking optimization.</p>
         <ul class="space-y-2 font-mono-tag text-xs text-slate-500">
           <li>→ Off-page outreach · guest posting</li>
           <li>→ Weekly rank tracking</li>
@@ -593,7 +665,7 @@
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <div class="reveal lift flex items-start gap-4 bg-white rounded-xl border border-slate-200 p-6">
         <span class="shrink-0 w-9 h-9 rounded-full bg-growth-50 text-growth-600 grid place-items-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
-        <p class="text-sm text-slate-650 leading-relaxed">Managed SEO campaigns for 10+ client websites across multiple industries.</p>
+        <p class="text-sm text-slate-650 leading-relaxed">Managing SEO for 8 active client websites and 5 Google Business Profiles.</p>
       </div>
       <div class="reveal reveal-delay-1 lift flex items-start gap-4 bg-white rounded-xl border border-slate-200 p-6">
         <span class="shrink-0 w-9 h-9 rounded-full bg-growth-50 text-growth-600 grid place-items-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
@@ -620,7 +692,7 @@
 </section>
 
 <!-- ============ EDUCATION ============ -->
-<section id="education" class="py-28 lg:py-36 bg-ink text-white">
+<section id="education" class="on-brand py-28 lg:py-36 bg-brand text-white">
   <div class="mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-2 gap-16">
     <div class="reveal">
       <span class="font-mono-tag text-xs uppercase tracking-widest text-growth">Background</span>
@@ -671,7 +743,7 @@
         <span class="tool-badge">Canva</span>
         <span class="tool-badge">ChatGPT</span>
         <span class="tool-badge">Gemini</span>
-        <span class="tool-badge">Claude AI</span>
+        <span class="tool-badge">Claude</span>
       </div>
     </div>
   </div>
@@ -680,8 +752,8 @@
 <!-- ============ CONTACT ============ -->
 <section id="contact" class="py-28 lg:py-36">
   <div class="mx-auto max-w-7xl px-6 lg:px-10">
-    <div class="reveal rounded-3xl bg-ink text-white p-10 sm:p-16 relative overflow-hidden">
-      <div class="absolute -top-20 -right-20 w-72 h-72 bg-growth/15 rounded-full blur-3xl"></div>
+    <div class="on-brand reveal rounded-3xl bg-brand text-white p-10 sm:p-16 relative overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
       <div class="relative grid lg:grid-cols-[1.2fr,1fr] gap-12 items-center">
         <div>
           <span class="font-mono-tag text-xs uppercase tracking-widest text-growth">Get in touch</span>
@@ -718,14 +790,17 @@
   .nav-text { color: #fff; }
   .nav-subtext { color: rgba(255,255,255,.5); }
   #nav.scrolled #nav-inner { height: 4.2rem; }
-  #nav.scrolled { background: rgba(255,255,255,.85); backdrop-filter: blur(14px); box-shadow: 0 1px 0 #E3E7ED; }
-  #nav.scrolled .nav-text { color:#0A1930; }
-  #nav.scrolled .nav-subtext { color:#8892A6; }
+  #nav.scrolled { background: rgba(255,255,255,.85); backdrop-filter: blur(14px); box-shadow: 0 1px 0 #F6DCC8; }
+  #nav.scrolled .nav-text { color:#3B1F12; }
+  #nav.scrolled .nav-subtext { color:#9A7B6B; }
   .mobile-link { color: rgba(255,255,255,.85); }
-  .mobile-link:hover { color: #0FAE6E; }
-  .tool-item { font-family:'JetBrains Mono', monospace; font-size:13px; color:#8892A6; letter-spacing:.03em; white-space:nowrap; }
+  .mobile-link:hover { color: #FFE3C2; }
+  #nav:not(.scrolled) nav a:hover { color:#FFE3C2; }
+  #nav:not(.scrolled) nav a[href="#contact"] { background:#fff; color:#C2410C; }
+  #nav:not(.scrolled):has(#mobile-menu:not(.hidden)) { background:#8A2F0B; }
+  .tool-item { font-family:'JetBrains Mono', monospace; font-size:13px; color:#9A7B6B; letter-spacing:.03em; white-space:nowrap; }
   .tool-badge { font-family:'JetBrains Mono', monospace; font-size:11px; text-align:center; padding:.6rem .4rem; border-radius:.6rem; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color:rgba(255,255,255,.75); transition: background .25s ease, border-color .25s ease; }
-  .tool-badge:hover { background: rgba(15,174,110,.15); border-color: rgba(15,174,110,.4); color:#fff; }
+  .tool-badge:hover { background: rgba(242,106,16,.15); border-color: rgba(242,106,16,.4); color:#fff; }
 </style>
 
 <script>
@@ -752,10 +827,9 @@
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // SERP typer + rank counter animation
-  const queries = ['best digital marketing agency near me', 'technical seo audit services', 'ecommerce seo expert india'];
+  // search box typer
+  const queries = ['technical seo audit services', 'local seo expert in delhi', 'ecommerce seo expert india'];
   const typeEl = document.getElementById('serp-type');
-  const rankEl = document.getElementById('rank-number');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   async function typeLoop() {
@@ -772,22 +846,7 @@
   }
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-  function animateRank() {
-    if (reduceMotion) { rankEl.textContent = '#1'; return; }
-    const start = 54, end = 1, duration = 1800;
-    const t0 = performance.now();
-    function step(t) {
-      const p = Math.min(1, (t - t0) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const val = Math.round(start + (end - start) * eased);
-      rankEl.textContent = '#' + val;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
   typeLoop();
-  animateRank();
 </script>
 
 </body>
