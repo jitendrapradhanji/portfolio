@@ -134,7 +134,7 @@
         <a href="#skills" class="hover:text-growth transition-colors">Skills</a>
         <a href="#work" class="hover:text-growth transition-colors">Work</a>
         <a href="#achievements" class="hover:text-growth transition-colors">Results</a>
-        <a href="#contact" class="ml-2 px-4 py-2 rounded-full bg-growth text-white normal-case font-body font-semibold tracking-normal hover:bg-growth-600 transition-colors">Let's talk</a>
+        <a href="#contact" class="btn ml-2 px-4 py-2 rounded-full bg-growth text-white normal-case font-body font-semibold tracking-normal hover:bg-growth-600 transition-colors">Let's talk</a>
       </nav>
 
       <button id="menu-btn" class="lg:hidden w-10 h-10 grid place-items-center nav-text" aria-label="Toggle menu" aria-expanded="false">
@@ -184,8 +184,8 @@
       </p>
 
       <div class="reveal in reveal-delay-3 mt-10 flex flex-wrap items-center gap-4">
-        <a href="#contact" class="px-6 py-3.5 rounded-full bg-white text-growth-600 font-semibold text-sm hover:bg-growth-50 transition-colors shadow-lg">Start a project</a>
-        <a href="#experience" class="px-6 py-3.5 rounded-full border border-white/25 text-white font-semibold text-sm hover:bg-white/10 transition-colors">View experience</a>
+        <a href="#contact" class="btn px-6 py-3.5 rounded-full bg-white text-growth-600 font-semibold text-sm hover:bg-growth-50 transition-colors shadow-lg">Start a project</a>
+        <a href="#experience" class="btn btn-outline px-6 py-3.5 rounded-full border border-white/25 text-white font-semibold text-sm hover:bg-white/10 transition-colors">View experience</a>
       </div>
 
       <div class="reveal in reveal-delay-4 mt-14 grid grid-cols-3 max-w-md gap-6 border-t border-white/10 pt-8">
@@ -761,15 +761,15 @@
           <p class="text-white/60 mt-5 max-w-md">Open to senior SEO, in-house and consulting roles. Reach out with your site, goals and timeline — I'll follow up within a day.</p>
         </div>
         <div class="space-y-4">
-          <a href="mailto:pradhan.jitendra94@gmail.com" class="flex items-center justify-between bg-white/5 hover:bg-white/10 rounded-xl px-6 py-4 transition-colors border border-white/10">
+          <a href="mailto:pradhan.jitendra94@gmail.com" class="btn btn-row flex items-center justify-between bg-white/5 hover:bg-white/10 rounded-xl px-6 py-4 transition-colors border border-white/10">
             <span class="font-mono-tag text-sm">pradhan.jitendra94@gmail.com</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
           </a>
-          <a href="tel:+919911935328" class="flex items-center justify-between bg-white/5 hover:bg-white/10 rounded-xl px-6 py-4 transition-colors border border-white/10">
+          <a href="tel:+919911935328" class="btn btn-row flex items-center justify-between bg-white/5 hover:bg-white/10 rounded-xl px-6 py-4 transition-colors border border-white/10">
             <span class="font-mono-tag text-sm">+91 99119 35328</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
           </a>
-          <a href="https://linkedin.com/in/jitendra-pradhan-224756201/" target="_blank" rel="noopener" class="flex items-center justify-between bg-white/5 hover:bg-white/10 rounded-xl px-6 py-4 transition-colors border border-white/10">
+          <a href="https://linkedin.com/in/jitendra-pradhan-224756201/" target="_blank" rel="noopener" class="btn btn-row flex items-center justify-between bg-white/5 hover:bg-white/10 rounded-xl px-6 py-4 transition-colors border border-white/10">
             <span class="font-mono-tag text-sm">linkedin.com/in/jitendra-pradhan</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
           </a>
@@ -779,7 +779,7 @@
   </div>
 </section>
 
-<footer class="py-10 border-t border-slate-200">
+<footer id="site-footer" class="py-10 border-t border-slate-200">
   <div class="mx-auto max-w-7xl px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
     <span class="font-mono-tag text-xs text-slate-400">© <span id="year"></span> Jitendra Pradhan. New Delhi, India.</span>
     <span class="font-mono-tag text-xs text-slate-400">Technical SEO · On-Page · Off-Page · Local</span>
@@ -801,6 +801,24 @@
   .tool-item { font-family:'JetBrains Mono', monospace; font-size:13px; color:#9A7B6B; letter-spacing:.03em; white-space:nowrap; }
   .tool-badge { font-family:'JetBrains Mono', monospace; font-size:11px; text-align:center; padding:.6rem .4rem; border-radius:.6rem; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color:rgba(255,255,255,.75); transition: background .25s ease, border-color .25s ease; }
   .tool-badge:hover { background: rgba(242,106,16,.15); border-color: rgba(242,106,16,.4); color:#fff; }
+
+  /* footer text dark */
+  #site-footer span { color:#3B1F12; font-weight:500; }
+
+  /* header text hover */
+  #nav nav a:not(.btn) { position:relative; display:inline-block; padding:4px 0; transition: color .25s ease, transform .25s ease; }
+  #nav nav a:not(.btn)::after { content:''; position:absolute; left:0; bottom:-2px; width:100%; height:2px; background:currentColor; transform:scaleX(0); transform-origin:left; transition: transform .3s ease; }
+  #nav nav a:not(.btn):hover, #nav nav a:not(.btn):focus-visible { transform:translateY(-2px); }
+  #nav nav a:not(.btn):hover::after, #nav nav a:not(.btn):focus-visible::after { transform:scaleX(1); }
+  #nav a[href="#top"] .nav-text { transition: color .25s ease; }
+  #nav a[href="#top"]:hover .nav-text { color:#FFD3A1; }
+  #nav.scrolled a[href="#top"]:hover .nav-text { color:#C2410C; }
+
+  /* button hover */
+  a.btn.btn { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease; }
+  a.btn.btn:hover, a.btn.btn:focus-visible { transform:translateY(-3px); box-shadow:0 14px 28px -10px rgba(59,31,18,.5); background:#8A2F0B; color:#fff; border-color:#fff; outline:1px solid rgba(255,255,255,.7); }
+  #nav#nav a.btn:hover { background:#8A2F0B; color:#fff; }
+  a.btn.btn-outline:hover, a.btn.btn-outline:focus-visible, a.btn.btn-row:hover, a.btn.btn-row:focus-visible { background:#fff; color:#C2410C; border-color:#fff; }
 </style>
 
 <script>
